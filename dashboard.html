@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - Rajasthan Syllabus</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI TEACHER – RAJASTHAN</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Home Page</a>
+                <a href="#courses" class="nav-link">Your Course</a>
+                <a href="#syllabus" class="nav-link">Lock Your Syllabus</a>
+                <a href="#profile" class="nav-link">My Profile</a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name">Student</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Syllabus Ke Hisaab Se<br>Sahi Padai</h1>
+                <p class="hero-subtitle">Rajasthan Govt Exams & RBSE Ajmer Board ke liye ekmatra dedicated AI system.<br>No distractions, only official content.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-number">01</div>
+                        <h3>Syllabus Detection & Boundary Check</h3>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">02</div>
+                        <h3>Official PDF Source Verification</h3>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">03</div>
+                        <h3>Exam-Oriented Teaching Mode</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div class="dashboard-left">
+                <!-- Allowed Courses -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-book"></i> Allowed Courses</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="coursesList" class="courses-list">
+                            <div class="course-item">
+                                <i class="fas fa-flask"></i>
+                                <span>[RBSE 10th] Science</span>
+                                <span class="course-status active">Active</span>
+                            </div>
+                            <div class="course-item">
+                                <i class="fas fa-landmark"></i>
+                                <span>[RBSE 12th] History</span>
+                                <span class="course-status active">Active</span>
+                            </div>
+                            <div class="course-item">
+                                <i class="fas fa-brain"></i>
+                                <span>[REET L1] Psychology</span>
+                                <span class="course-status verified">Verified</span>
+                            </div>
+                            <div class="course-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>[Police] Constable Exam</span>
+                                <span class="course-status locked">Locked</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Dashboard -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Your Dashboard</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="dashboard-item">
+                            <div class="dashboard-course">
+                                <strong>[RBSE 10th] Science</strong>
+                                <p>Last studied: Ch.4 Carbon</p>
+                            </div>
+                            <button class="btn-continue">Continue</button>
+                        </div>
+                        <div class="dashboard-item">
+                            <div class="dashboard-course">
+                                <strong>[RBSE 12th] History</strong>
+                                <p>Last studied: Ch.1 Bricks & Bones</p>
+                            </div>
+                            <button class="btn-continue">Continue</button>
+                        </div>
+                        <div class="dashboard-item">
+                            <div class="dashboard-course">
+                                <strong>[REET L1] Psychology</strong>
+                                <p>Syllabus verified</p>
+                            </div>
+                            <button class="btn-continue">Start</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="dashboard-right">
+                <!-- Verified Syllabus Track -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-check-circle"></i> Verified Syllabus Track</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="syllabus-track">
+                            <div class="track-item verified">
+                                <i class="fas fa-check"></i>
+                                <div>
+                                    <strong>Unit 1: Chemical Reactions</strong>
+                                    <p>Verified from 2024 PDF</p>
+                                </div>
+                            </div>
+                            <div class="track-item verified">
+                                <i class="fas fa-check"></i>
+                                <div>
+                                    <strong>Unit 2: Acids, Bases and Salts</strong>
+                                    <p>Verified</p>
+                                </div>
+                            </div>
+                            <div class="track-item locked">
+                                <i class="fas fa-lock"></i>
+                                <div>
+                                    <strong>Unit 3: Metals</strong>
+                                    <p>Locked - Complete Unit 2 first</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Protocols -->
+                <div class="card warning-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-exclamation-triangle"></i> System Protocols</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="protocol-list">
+                            <div class="protocol-item">
+                                <i class="fas fa-ban"></i>
+                                <span>No questions outside syllabus.</span>
+                            </div>
+                            <div class="protocol-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Only official Govt PDFs are used as source of truth.</span>
+                            </div>
+                            <div class="protocol-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>AI will refuse to answer if the topic is not in the attached PDF.</span>
+                            </div>
+                        </div>
+                        <div class="strict-mode">
+                            <strong>⚠️ Strict Mode Active</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Syllabus Lock Status -->
+                <div class="card status-card">
+                    <div class="card-body">
+                        <div class="status-header">
+                            <h2>100% Syllabus Locked</h2>
+                            <p>Content is verified directly against Official Government PDFs.</p>
+                        </div>
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <i class="fas fa-building"></i>
+                                <strong>RBSE Official Source</strong>
+                                <span class="badge verified-badge">Verified ✅</span>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-check-double"></i>
+                                <strong>100% Topic Coverage</strong>
+                                <span class="badge verified-badge">Guaranteed ✅</span>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-sync"></i>
+                                <strong>Real-time Updates</strong>
+                                <span class="badge verified-badge">Live 🔄</span>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-file-alt"></i>
+                                <strong>Previous Papers</strong>
+                                <span class="badge verified-badge">Archives 📄</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Syllabus Table -->
+        <div class="card table-card">
+            <div class="card-header">
+                <h2><i class="fas fa-table"></i> Complete Syllabus Overview</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="syllabus-table">
+                        <thead>
+                            <tr>
+                                <th>Dept / Course</th>
+                                <th>Subject / Topic</th>
+                                <th>Sub-topics & Details</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fas fa-shield-alt"></i> Police Department<br>Constable Exam</td>
+                                <td>Reasoning & Logic</td>
+                                <td>Coding-Decoding & Series<br>Direction Sense Test<br>Venn Layouts & Shapes</td>
+                                <td><span class="badge locked-badge">Locked</span></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>General Knowledge</td>
+                                <td>Rajasthan Geography & History<br>Current Affairs (National)<br>Basic Computer Literacy</td>
+                                <td><span class="badge locked-badge">Locked</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-flask"></i> Grade 10 Science<br>RBSE Board</td>
+                                <td>Chapter 1: Chemical Reactions</td>
+                                <td>Equations and Balancing<br>Types of Reactions<br>Oxidation and Reduction</td>
+                                <td><span class="badge locked-badge">Locked</span></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Chapter 6: Life Processes</td>
+                                <td>Nutrition in Plants/Animals<br>Respiration System<br>Transportation & Excretion</td>
+                                <td><span class="badge locked-badge">Locked</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-landmark"></i> Rajasthan History<br>Art & Culture</td>
+                                <td>Ancient Civilizations</td>
+                                <td>Kalibanga & Ahar<br>Ganeshwar & Bairath</td>
+                                <td><span class="badge locked-badge">Locked</span></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Major Dynasties</td>
+                                <td>Guhi, Sisodia (Mewar)<br>Rathore (Marwar, Bikaner)<br>Kachwaha (Jaipur)</td>
+                                <td><span class="badge locked-badge">Locked</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Made with ❤️ for Rajasthan Students</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <span>•</span>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
