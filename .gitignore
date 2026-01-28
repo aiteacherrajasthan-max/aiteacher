@@ -1,0 +1,33 @@
+# System files
+.bash_history
+.bashrc
+.profile
+.ssh/
+.cache/
+.cursor/
+.cursor-server/
+
+# Dependencies
+node_modules/
+venv/
+env/
+__pycache__/
+
+# Build outputs
+dist/
+build/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
