@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - Syllabus Lock</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="overflow-fix.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="brand">AI TEACHER – RAJASTHAN</div>
+            <button id="mobile-course-btn-action" class="nav-btn mobile-course-btn"
+                onclick="window.location.href='chat.html'">Your Course</button>
+            <button id="mobile-menu-btn" class="nav-btn">More ⬇</button>
+
+            <div id="header-actions">
+                <div class="nav-container">
+                    <a href="home.html" id="home-btn" class="nav-btn">Home Page</a>
+                    <a href="current_affairs.html" class="nav-btn">Current Affairs</a>
+                    <a href="chat.html" id="desktop-course-btn" class="nav-btn desktop-only"
+                        style="margin-left: 10px;">Your Course</a>
+                    <a href="syllabus-lock.html" id="lock-syllabus-btn" class="nav-btn active">Lock Your Syllabus</a>
+                    <a href="profile.html" class="nav-btn mobile-only">My Profile</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SYLLABUS LOCK VIEW CONTENT -->
+    <div class="container fade-in" style="display: block;">
+        <div class="lock-hero">
+            <div class="lock-icon-container">
+                <svg class="lock-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M8 11h8" />
+                    <path d="M12 11v4" />
+                </svg>
+                <div class="lock-pulse"></div>
+            </div>
+            <h1 id="lock-title-text" class="gradient-text-lock">100% Syllabus Lock Hai</h1>
+            <p class="lock-subtext">Content ko Official Government PDFs se verify kiya gaya hai.</p>
+        </div>
+
+        <div class="verification-grid">
+            <div class="verify-card">
+                <div class="verify-icon">🏛️</div>
+                <div class="verify-info">
+                    <h3>RBSE Official Source</h3>
+                    <span class="status-badge">Verified</span>
+                </div>
+            </div>
+            <div class="verify-card">
+                <div class="verify-icon">✅</div>
+                <div class="verify-info">
+                    <h3>100% Topic Coverage</h3>
+                    <span class="status-badge">Guaranteed</span>
+                </div>
+            </div>
+            <div class="verify-card">
+                <div class="verify-icon">🔄</div>
+                <div class="verify-info">
+                    <h3>Real-time Updates</h3>
+                    <span class="status-badge">Live</span>
+                </div>
+            </div>
+            <div class="verify-card clickable-card" onclick="window.location.href='papers.html'"
+                style="cursor: pointer;">
+                <div class="verify-icon">📄</div>
+                <div class="verify-info">
+                    <h3>Previous Papers</h3>
+                    <span class="status-badge"
+                        style="background: rgba(255, 170, 0, 0.15); color: #ffaa00; border-color: rgba(255, 170, 0, 0.3);">Archives</span>
+                </div>
+            </div>
+            <div class="verify-card clickable-card" onclick="handleFullTest()"
+                style="cursor: pointer; background: rgba(247, 37, 133, 0.05); border-color: rgba(247, 37, 133, 0.2);">
+                <div class="verify-icon">🏆</div>
+                <div class="verify-info">
+                    <h3>RAJ Full Test</h3>
+                    <span class="status-badge"
+                        style="background: rgba(247, 37, 133, 0.15); color: #f72585; border-color: rgba(247, 37, 133, 0.3);">Daily
+                        Mock</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Syllabus Table -->
+        <div class="syllabus-table-container">
+            <table class="syllabus-table">
+                <thead>
+                    <tr>
+                        <th class="col-chapter">Dept / Course</th>
+                        <th class="col-topic">Subject / Topic</th>
+                        <th class="col-details">Sub-topics & Details</th>
+                        <th class="col-status">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="syllabus-table-body">
+                    <!-- Default Static Content or Loaded via JS -->
+                    <!-- Copied static content for fallback/initial view -->
+                    <tr>
+                        <td rowspan="2">
+                            👮 Police Department
+                            <div style="font-size: 0.8rem; color: var(--accent); margin-top: 5px;">Constable Exam</div>
+                        </td>
+                        <td>Reasoning & Logic</td>
+                        <td>
+                            <ul class="detail-list">
+                                <li class="detail-item">Coding-Decoding & Series</li>
+                                <li class="detail-item">Direction Sense Test</li>
+                                <li class="detail-item">Venn Layouts & Shapes</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <span class="table-badge">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                Locked
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>General Knowledge</td>
+                        <td>
+                            <ul class="detail-list">
+                                <li class="detail-item">Rajasthan Geography & History</li>
+                                <li class="detail-item">Current Affairs (National)</li>
+                                <li class="detail-item">basic Computer Literacy</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <span class="table-badge">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                Locked
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="official-stamp">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="margin-right: 8px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            Official Syllabus Lock Active
+        </div>
+    </div>
+
+    <!-- Toast Container (Shared) -->
+    <div id="toast-container"
+        style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(50,50,50,0.9); color: white; padding: 12px 24px; border-radius: 50px; font-size: 0.9rem; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.5); width: max-content; max-width: 90%;">
+        Notification
+    </div>
+
+    <!-- Lesson Viewer Modal -->
+    <div id="lesson-modal" class="hidden"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;">
+        <div class="glass-card"
+            style="width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto; position: relative; border-color: var(--primary);">
+            <button onclick="closeLesson()"
+                style="position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.1); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">×</button>
+            <div id="lesson-header" style="margin-bottom: 25px;">
+                <div id="lesson-crumbs"
+                    style="font-size: 0.75rem; color: var(--primary); margin-bottom: 5px; text-transform: uppercase; font-weight: 600;">
+                    Subject > Chapter</div>
+                <h2 id="lesson-title" style="margin: 0; color: white;">Micro Topic Title</h2>
+                <div
+                    style="font-size: 0.8rem; color: #10b981; margin-top: 5px; display: flex; align-items: center; gap: 5px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    100% Official RBSE/NCERT Content Verified
+                </div>
+            </div>
+            <div id="lesson-body"
+                style="color: var(--text-main); line-height: 1.8; font-size: 1rem; white-space: pre-line;">
+                Loading authoritative content...
+            </div>
+            <div
+                style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Antigravity Deep Content Engine v5.0</div>
+                <button onclick="speakLessonContent()" class="nav-btn"
+                    style="background: var(--accent); margin-right: 10px;">\ud83d\udd0a Listen</button><button
+                    onclick="closeLesson()" class="nav-btn" style="background: var(--primary); padding: 8px 20px;">I've
+                    Understood 100%</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/db.js?v=10.5"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/common.js"></script>
+
+    <!-- Syllabus Specific Script -->
+    <script>
+        function lockSyllabus(data, dept) {
+            if (confirm("Are you sure you want to LOCK this syllabus?\n\nOnce locked, this will act as your verified syllabus track.")) {
+                DB.saveLockedCourse(data);
+                showToast("Syllabus Locked Successfully! 🔒");
+                setTimeout(() => location.reload(), 1000);
+            }
+        }
+
+        function handleFullTest() {
+            const lockedData = DB.getLockedCourse();
+            if (!lockedData) {
+                showToast("Please LOCK a syllabus first to take a Full Test! 🔒");
+                // Here we are already on the lock page, so just toast.
+                return;
+            }
+
+            const courseName = lockedData.name;
+            if (!DB.canTakeFullTest(courseName)) {
+                showToast("Daily Limit Reached! Only 1 Full Test allowed per day. ⏳");
+                return;
+            }
+
+            if (confirm(`Start MEGA MOCK TEST for ${courseName}?\n\n- 150 Questions\n- 3 Hours\n- Full Official Pattern\n- Real-time AI Evaluation`)) {
+                DB.recordFullTest(courseName);
+                showToast("Mega Mock Test Started! Redirecting to Exam Engine... 🚀");
+                setTimeout(() => {
+                    alert("Test Engine Loading... (This is a placeholder for the actual test interface)");
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+
+</html>

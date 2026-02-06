@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - Profile</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="overflow-fix.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="brand">AI TEACHER – RAJASTHAN</div>
+            <button id="mobile-course-btn-action" class="nav-btn mobile-course-btn"
+                onclick="window.location.href='chat.html'">Your Course</button>
+            <button id="mobile-menu-btn" class="nav-btn">More ⬇</button>
+
+            <div id="header-actions">
+                <div class="nav-container">
+                    <a href="home.html" id="home-btn" class="nav-btn">Home Page</a>
+                    <a href="chat.html" id="desktop-course-btn" class="nav-btn desktop-only"
+                        style="margin-left: 10px;">Your Course</a>
+                    <a href="syllabus-lock.html" id="lock-syllabus-btn" class="nav-btn">Lock Your Syllabus</a>
+                    <a href="profile.html" class="nav-btn mobile-only active">My Profile</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROFILE VIEW CONTENT -->
+    <div class="container fade-in" style="display: block;">
+        <div class="profile-container">
+            <!-- Close Button (Modified to go Home) -->
+            <div class="close-btn" style="cursor: pointer;" onclick="window.location.href='home.html'">
+                ✕
+            </div>
+
+            <!-- Header -->
+            <div class="profile-header">
+                <div class="avatar-ring">
+                    <div class="avatar-img">
+                        <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix" alt="User">
+                    </div>
+                    <div class="camera-badge">
+                        <div class="camera-icon">📷</div>
+                    </div>
+                </div>
+
+                <h2 class="user-name" id="profile-name">Namaste!</h2>
+                <div class="user-email" id="profile-mobile"
+                    style="margin-top: -5px; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted);">
+                    Loading...</div>
+
+                <button id="manage-syllabus-btn" class="manage-btn"
+                    onclick="window.location.href='syllabus-lock.html'">Manage Your Syllabus</button>
+            </div>
+
+            <!-- Menu Group 1: Premium/Status -->
+            <div class="menu-group premium">
+                <div class="menu-item toast-trigger"
+                    data-msg="Your course subscription is currently active till Dec 2025.">
+                    <div class="menu-icon" style="color: var(--accent);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="menu-text">Course Status: <span
+                            style="color: var(--accent); font-weight: 600;">Active</span></div>
+                    <span class="menu-badge">PRO</span>
+                </div>
+                <div class="menu-item toast-trigger" data-msg="Upgrade functionality coming soon!">
+                    <div class="menu-icon" style="color: var(--secondary);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                    </div>
+                    <div class="menu-text">Upgrade to Ultra Mock Tests</div>
+                </div>
+            </div>
+
+            <!-- Menu Group 2: Activity -->
+            <div class="menu-group">
+                <div class="menu-item toast-trigger" data-msg="Fetching your recent study history...">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="menu-text">Study History</div>
+                </div>
+                <div class="menu-item toast-trigger" data-msg="Niji Sandarbh is being personalized for you.">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="menu-text">Personal Context (Niji Sandarbh)</div>
+                </div>
+                <div class="menu-item toast-trigger" data-msg="Connecting to RPSC/RSMSSB servers...">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </div>
+                    <div class="menu-text">Connected Apps (RPSC/RSMSSB)</div>
+                </div>
+            </div>
+
+            <!-- Menu Group 3: Settings -->
+            <div class="menu-group">
+                <div class="menu-item toast-trigger" data-msg="No recent activity found.">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="menu-text">Recent Activity</div>
+                </div>
+                <div class="menu-item toast-trigger" data-msg="You currently have 50 Gems.">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div class="menu-text">Gems Manager (Credits)</div>
+                </div>
+                <div class="menu-item toast-trigger" data-msg="Opening NotebookLM integration...">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="menu-text">NotebookLM (Notes)</div>
+                </div>
+                <div class="menu-item toast-trigger" data-msg="Settings menu is locked during demo.">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 5 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="menu-text">Settings</div>
+                </div>
+                <div class="menu-item" onclick="window.location.href='index.html'">
+                    <div class="menu-icon" style="color: #fca5a5;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="menu-text" style="color: #fca5a5;">Logout from Dashboard</div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-links">
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <span>•</span>
+                <a href="terms.html" class="footer-link">Terms of Service</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Container (Shared) -->
+    <div id="toast-container"
+        style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(50,50,50,0.9); color: white; padding: 12px 24px; border-radius: 50px; font-size: 0.9rem; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.5); width: max-content; max-width: 90%;">
+        Notification
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/db.js?v=10.5"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/common.js"></script>
+
+</body>
+
+</html>

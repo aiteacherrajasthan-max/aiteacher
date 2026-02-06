@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS Test - AI Teacher</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0a0e27;
+            color: white;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 10px 5px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+        button:hover { background: #3651de; }
+        #log {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry { margin: 5px 0; }
+        .log-success { color: #4ade80; }
+        .log-error { color: #f87171; }
+        .log-info { color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <h1>🔊 TTS Test - AI Teacher Rajasthan</h1>
+    <p>Browser console aur yeh page dono check karein.</p>
+    
+    <button onclick="testUnlock()">1. Unlock Audio (first click)</button>
+    <button onclick="testHindi()">2. Test Hindi TTS</button>
+    <button onclick="testEnglish()">3. Test English TTS</button>
+    <button onclick="testHinglish()">4. Test Hinglish (like AI Teacher)</button>
+    <button onclick="listVoices()">5. List Available Voices</button>
+    <button onclick="clearLog()">Clear Log</button>
+
+    <div id="log"></div>
+
+    <script>
+        const logDiv = document.getElementById('log');
+        
+        function log(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function clearLog() {
+            logDiv.innerHTML = '';
+        }
+
+        function testUnlock() {
+            log('🔓 Unlocking audio with user gesture...', 'info');
+            const utterance = new SpeechSynthesisUtterance(".");
+            utterance.volume = 0.01;
+            utterance.rate = 10;
+            utterance.onstart = () => log('✅ Audio unlocked!', 'success');
+            utterance.onerror = (e) => log(`❌ Unlock error: ${e.error}`, 'error');
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function testHindi() {
+            log('🗣️ Testing Hindi TTS...', 'info');
+            const text = "Namaste! Main aapka AI Teacher hoon.";
+            speak(text, 'hi-IN');
+        }
+
+        function testEnglish() {
+            log('🗣️ Testing English TTS...', 'info');
+            const text = "Hello! I am your AI Teacher.";
+            speak(text, 'en-IN');
+        }
+
+        function testHinglish() {
+            log('🗣️ Testing Hinglish (AI Teacher style)...', 'info');
+            const text = "Namaste! Aaj hum Rajasthan ke history ke bare mein padhenge. This is very important for RPSC exams.";
+            speak(text, 'hi-IN');
+        }
+
+        function speak(text, lang = 'hi-IN') {
+            if (!('speechSynthesis' in window)) {
+                log('❌ Speech Synthesis NOT supported in this browser!', 'error');
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = window.speechSynthesis.getVoices();
+            
+            log(`📊 Total voices available: ${voices.length}`, 'info');
+            
+            // Find voice for requested language
+            const voice = voices.find(v => v.lang === lang) || 
+                         voices.find(v => v.lang.startsWith(lang.split('-')[0])) ||
+                         voices[0];
+            
+            if (voice) {
+                utterance.voice = voice;
+                log(`🎵 Using voice: ${voice.name} (${voice.lang})`, 'info');
+            } else {
+                log('⚠️ No specific voice found, using default', 'info');
+            }
+
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+
+            utterance.onstart = () => {
+                log('🎤 Speech started', 'success');
+            };
+
+            utterance.onend = () => {
+                log('✅ Speech finished', 'success');
+            };
+
+            utterance.onerror = (error) => {
+                log(`❌ Speech error: ${error.error} - ${error.message || 'No message'}`, 'error');
+            };
+
+            log(`📢 Calling speechSynthesis.speak() with text: "${text.substring(0, 50)}..."`, 'info');
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function listVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            log(`📋 Listing ${voices.length} voices:`, 'info');
+            
+            if (voices.length === 0) {
+                log('⚠️ No voices loaded yet. Try clicking again after a second.', 'info');
+                return;
+            }
+
+            voices.forEach((voice, i) => {
+                const isHindi = voice.lang.startsWith('hi');
+                const isEnglish = voice.lang.startsWith('en');
+                const mark = isHindi ? '🇮🇳' : isEnglish ? '🇬🇧' : '🌐';
+                log(`${mark} ${i+1}. ${voice.name} (${voice.lang}) ${voice.default ? '⭐ DEFAULT' : ''}`, isHindi || isEnglish ? 'success' : 'info');
+            });
+        }
+
+        // Load voices on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('🚀 TTS Test Page Loaded', 'success');
+            log('ℹ️ Click "1. Unlock Audio" first, then try other tests', 'info');
+            
+            if ('speechSynthesis' in window) {
+                log('✅ Speech Synthesis API is supported', 'success');
+                
+                // Pre-load voices
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.addEventListener('voiceschanged', () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    log(`🎵 Voices loaded: ${voices.length} available`, 'success');
+                });
+            } else {
+                log('❌ Speech Synthesis API NOT supported in this browser!', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

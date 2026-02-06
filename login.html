@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Teacher Rajasthan</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(67, 97, 238, 0.15) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #4361ee, #f72585);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(67, 97, 238, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4361ee, #f72585);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.4);
+        }
+
+        .divider {
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 10px;
+        }
+
+        .social-login {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .social-login:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .terms-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+
+        .terms-text a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .login-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header>
+        <div class="header-content" style="justify-content: center;">
+            <div class="brand">AI TEACHER – RAJASTHAN</div>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="login-card fade-in">
+            <h1 class="login-title">Welcome Back</h1>
+            <p class="login-subtitle">Login to access your personalized syllabus learning path.</p>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div id="name-group" class="input-group hidden">
+                    <label class="input-label">Full Name</label>
+                    <input type="text" id="name-input" class="input-field" placeholder="Enter your full name">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Mobile Number</label>
+                    <div style="position: relative;">
+                        <span
+                            style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted);">+91</span>
+                        <input type="tel" id="mobile-input" class="input-field" style="padding-left: 50px;"
+                            placeholder="Enter 10 digit number" maxlength="10" required pattern="[0-9]{10}">
+                    </div>
+                </div>
+
+                <div id="otp-group" class="input-group hidden">
+                    <label class="input-label">OTP Code</label>
+                    <input type="text" id="otp-input" class="input-field" placeholder="Enter 6 digit OTP" maxlength="6"
+                        style="text-align: center; letter-spacing: 5px;">
+                </div>
+
+                <div id="recaptcha-container"></div>
+
+                <button type="submit" id="main-btn" class="login-btn">Get OTP ➝</button>
+            </form>
+
+            <div class="divider"><span>OR</span></div>
+
+            <button class="social-login" onclick="showToast('Google login coming soon!')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285F4" />
+                    <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34A853" />
+                    <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.84z"
+                        fill="#FBBC05" />
+                    <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                        fill="#EA4335" />
+                </svg>
+                Continue with Google
+            </button>
+
+            <p class="terms-text">
+                By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+            </p>
+
+            <p class="terms-text" id="toggle-text" style="font-size: 0.9rem; margin-top: 15px; color: white;">
+                Don't have an account? <a href="#" onclick="toggleMode(); return false;"
+                    style="color: var(--accent);">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="toast-container"
+        style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(50,50,50,0.9); color: white; padding: 12px 24px; border-radius: 50px; font-size: 0.9rem; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 2000;">
+        Notification
+    </div>
+
+    <script>
+        // Pure frontend demo - no backend authentication
+
+        let confirmationResult = null;
+        let step = 'phone';
+        let mode = 'login';
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-container');
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => toast.style.opacity = '0', 3000);
+        }
+
+        function toggleMode() {
+            const title = document.querySelector('.login-title');
+            const subtitle = document.querySelector('.login-subtitle');
+            const toggleText = document.getElementById('toggle-text');
+            const nameGroup = document.getElementById('name-group');
+            const mainBtn = document.getElementById('main-btn');
+
+            if (mode === 'login') {
+                mode = 'signup';
+                title.textContent = "Create Account";
+                subtitle.textContent = "Join AI Teacher to start your journey.";
+                nameGroup.classList.remove('hidden');
+                mainBtn.textContent = "Get OTP ➝";
+                toggleText.innerHTML = `Already have an account? <a href="#" onclick="toggleMode(); return false;" style="color: var(--accent);">Login</a>`;
+            } else {
+                mode = 'login';
+                title.textContent = "Welcome Back";
+                subtitle.textContent = "Login to access your personalized syllabus learning path.";
+                nameGroup.classList.add('hidden');
+                mainBtn.textContent = "Get OTP ➝";
+                toggleText.innerHTML = `Don't have an account? <a href="#" onclick="toggleMode(); return false;" style="color: var(--accent);">Sign Up</a>`;
+            }
+
+            step = 'phone';
+            document.getElementById('otp-group').classList.add('hidden');
+            document.getElementById('mobile-input').disabled = false;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('main-btn');
+
+            if (step === 'phone') {
+                const mobile = document.getElementById('mobile-input').value;
+                if (mobile.length !== 10) {
+                    showToast('Please enter valid 10 digit mobile number');
+                    return;
+                }
+
+                if (mode === 'signup') {
+                    const name = document.getElementById('name-input').value;
+                    if (name.trim().length < 2) {
+                        showToast('Please enter your full name');
+                        return;
+                    }
+                }
+
+                btn.innerHTML = 'Sending OTP...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('otp-group').classList.remove('hidden');
+                    document.getElementById('mobile-input').disabled = true;
+                    if (mode === 'signup') document.getElementById('name-input').disabled = true;
+
+                    btn.innerText = "Verify & " + (mode === 'login' ? "Login" : "Register");
+                    btn.disabled = false;
+                    step = 'otp';
+                    document.getElementById('otp-input').focus();
+                    showToast('Demo OTP: 123456 (sent to ' + mobile + ')');
+                }, 1500);
+
+            } else if (step === 'otp') {
+                const otp = document.getElementById('otp-input').value;
+
+                if (otp.length !== 6) {
+                    showToast('Please enter 6 digit OTP');
+                    return;
+                }
+
+                btn.innerText = "Verifying...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    if (otp === '123456') {
+                        const mobile = "+91 " + document.getElementById('mobile-input').value;
+                        const name = mode === 'signup' ? document.getElementById('name-input').value : (localStorage.getItem('user_name') || 'Student');
+
+                        localStorage.setItem('user_mobile', mobile);
+                        localStorage.setItem('user_name', name);
+
+                        // Demo mode - no database storage
+
+                        showToast(mode === 'login' ? 'Login Successful!' : 'Registration Successful!');
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1000);
+                    } else {
+                        btn.innerText = "Verify & " + (mode === 'login' ? "Login" : "Register");
+                        btn.disabled = false;
+                        showToast("Invalid OTP. Use 123456 for demo.");
+                    }
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+
+</html>

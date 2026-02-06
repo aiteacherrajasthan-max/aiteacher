@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - Previous Papers</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="overflow-fix.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="brand">AI TEACHER – RAJASTHAN</div>
+            <button id="mobile-course-btn-action" class="nav-btn mobile-course-btn"
+                onclick="window.location.href='chat.html'">Your Course</button>
+            <button id="mobile-menu-btn" class="nav-btn">More ⬇</button>
+
+            <div id="header-actions">
+                <div class="nav-container">
+                    <a href="home.html" id="home-btn" class="nav-btn">Home Page</a>
+                    <a href="chat.html" id="desktop-course-btn" class="nav-btn desktop-only"
+                        style="margin-left: 10px;">Your Course</a>
+                    <a href="syllabus-lock.html" id="lock-syllabus-btn" class="nav-btn">Lock Your Syllabus</a>
+                    <a href="profile.html" class="nav-btn mobile-only">My Profile</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAPERS VIEW CONTENT -->
+    <div class="container fade-in" style="display: block;">
+        <!-- Close Button for Context -->
+        <div class="back-btn-container" style="max-width: 900px; margin: 20px auto 0; padding: 0 20px;">
+            <button onclick="window.location.href='syllabus-lock.html'"
+                style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 5px;">
+                <span>← Back to Syllabus</span>
+            </button>
+        </div>
+
+        <div class="glass-card" style="margin-top: 20px;">
+            <div class="section-title">
+                <span style="font-size: 1.5rem; color: var(--text-main);">Previous Year Papers</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Download official previous year question
+                papers
+                directly from the board.</p>
+
+            <div class="sub-grid">
+                <!-- Content will be injected by renderPapers() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container (Shared) -->
+    <div id="toast-container"
+        style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(50,50,50,0.9); color: white; padding: 12px 24px; border-radius: 50px; font-size: 0.9rem; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.5); width: max-content; max-width: 90%;">
+        Notification
+    </div>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdf-viewer-modal" class="hidden fade-in"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 3000; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; flex-direction: column;">
+
+        <!-- Toolbar -->
+        <div
+            style="padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="color: white; font-weight: 600; font-size: 1.1rem;">📄 Document Viewer</div>
+            <button onclick="closePdfViewer()"
+                style="background: rgba(247, 37, 133, 0.2); color: #ff8abf; border: 1px solid rgba(247, 37, 133, 0.5); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">Close
+                ✕</button>
+        </div>
+
+        <!-- Viewer Area -->
+        <div style="flex: 1; padding: 20px; display: flex; justify-content: center; align-items: center;">
+            <div class="glass-card"
+                style="width: 100%; height: 100%; max-width: 1000px; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                <iframe id="pdf-frame" src=""
+                    style="width: 100%; height: 100%; border: none; background: white;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/db.js?v=10.5"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/common.js"></script>
+
+    <!-- Papers Specific Script -->
+    <script>
+        // Previous Years Papers Data
+        const papersData = [
+            // Constable 2022
+            { year: "2022", exam: "Constable General Duty", shift: "13 May - Shift 1", course: "Constable", file: "police_2022_13may_s1.pdf" },
+            { year: "2022", exam: "Constable General Duty", shift: "13 May - Shift 2", course: "Constable", file: "police_2022_13may_s2.pdf" },
+            { year: "2022", exam: "Constable General Duty", shift: "14 May - Shift 1", course: "Constable", file: "police_2022_14may_s1.pdf" },
+            { year: "2022", exam: "Constable General Duty", shift: "14 May - Shift 2", course: "Constable", file: "police_2022_14may_s2.pdf" },
+            { year: "2022", exam: "Constable General Duty", shift: "15 May - Shift 1", course: "Constable", file: "police_2022_15may_s1.pdf" },
+            { year: "2022", exam: "Constable General Duty", shift: "15 May - Shift 2", course: "Constable", file: "police_2022_15may_s2.pdf" },
+            { year: "2022", exam: "Constable General Duty", shift: "16 May - Shift 1", course: "Constable", file: "police_2022_16may_s1.pdf" },
+            { year: "2022", exam: "Constable Re-Exam", shift: "02 July - Special", course: "Constable", file: "police_2022_02jul_special.pdf" },
+
+            // Constable 2020
+            { year: "2020", exam: "Constable Recruitment", shift: "06 Nov - Shift 1", course: "Constable", file: "police_2020_06nov_s1.pdf" },
+            { year: "2020", exam: "Constable Recruitment", shift: "06 Nov - Shift 2", course: "Constable", file: "police_2020_06nov_s2.pdf" },
+            { year: "2020", exam: "Constable Recruitment", shift: "07 Nov - Shift 1", course: "Constable", file: "police_2020_07nov_s1.pdf" },
+            { year: "2020", exam: "Constable Recruitment", shift: "07 Nov - Shift 2", course: "Constable", file: "police_2020_07nov_s2.pdf" },
+            { year: "2020", exam: "Constable Recruitment", shift: "08 Nov - Shift 1", course: "Constable", file: "police_2020_08nov_s1.pdf" },
+            { year: "2020", exam: "Constable Recruitment", shift: "08 Nov - Shift 2", course: "Constable", file: "police_2020_08nov_s2.pdf" },
+
+            // RPSC RAS (Hidden by default unless course changes)
+            { year: "2023", exam: "RAS Pre", shift: "01 Oct - Full Paper", course: "RAS", file: "ras_2023_pre.pdf" },
+            { year: "2021", exam: "RAS Pre", shift: "27 Oct - Full Paper", course: "RAS", file: "ras_2021_pre.pdf" },
+            { year: "2018", exam: "RAS Pre", shift: "05 Aug - Full Paper", course: "RAS", file: "ras_2018_pre.pdf" }
+        ];
+
+        // Render Papers Function
+        const renderPapers = () => {
+            const container = document.querySelector('.sub-grid');
+            if (!container) return;
+
+            // 1. Detect User Course - Try to get from locked course in DB first
+            let userCourse = 'Constable'; // Default
+
+            // Note: Since we don't have the text from Lock View here directly, we rely on DB or default.
+            if (typeof DB !== 'undefined') {
+                const lockedData = DB.getLockedCourse();
+                if (lockedData) {
+                    if (lockedData.name.toLowerCase().includes('ras')) userCourse = 'RAS';
+                    else if (lockedData.name.toLowerCase().includes('ldc')) userCourse = 'LDC';
+                    // else default to Constable for demo
+                }
+            }
+
+            // 2. Filter Logic
+            const filteredPapers = papersData.filter(p => p.course === userCourse);
+
+            // 3. Render
+            let html = "";
+            if (filteredPapers.length === 0) {
+                html = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No papers found for your locked course.</div>`;
+            } else {
+                filteredPapers.forEach(paper => {
+                    // Color coding based on year/recency
+                    let badgeColor = "var(--primary)";
+                    let badgeBg = "rgba(67, 97, 238, 0.1)";
+
+                    if (paper.year === '2023' || paper.year === '2024') {
+                        badgeColor = "var(--secondary)"; // Newer
+                        badgeBg = "rgba(247, 37, 133, 0.1)";
+                    }
+
+                    html += `
+                    <div class="mini-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="background: ${badgeBg}; color: ${badgeColor}; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">${paper.course.toUpperCase()}</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">${paper.year}</span>
+                        </div>
+                        <h4 style="margin-bottom: 5px; color: white;">${paper.exam}</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">${paper.shift}</p>
+                        <button class="nav-btn" onclick="openPdfViewer('${paper.file}')" style="width: 100%; border-radius: 8px; font-size: 0.8rem;">View Paper 👁️</button>
+                    </div>`;
+                });
+            }
+            container.innerHTML = html;
+        };
+
+        // PDF Viewer Functions
+        const openPdfViewer = (file) => {
+            const modal = document.getElementById('pdf-viewer-modal');
+            const frame = document.getElementById('pdf-frame');
+
+            // Better: Show a "File Not Found" style message if we don't have the file, or a placeholder
+            frame.srcdoc = `
+                <body style="margin:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#f0f0f0; font-family:sans-serif; text-align:center;">
+                    <div>
+                        <div style="font-size:4rem;">📄</div>
+                        <h2>${file}</h2>
+                        <p>This is a placeholder for the actual PDF file.</p>
+                        <p style="color:gray;">In production, this would load the actual exam paper.</p>
+                    </div>
+                </body>
+             `;
+
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex'; // Override hidden class styles if needed
+        };
+
+        const closePdfViewer = () => {
+            const modal = document.getElementById('pdf-viewer-modal');
+            const frame = document.getElementById('pdf-frame');
+            modal.classList.add('hidden');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                frame.src = '';
+                frame.srcdoc = '';
+            }, 300); // match transition
+        };
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPapers();
+        });
+    </script>
+</body>
+
+</html>

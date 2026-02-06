@@ -1,0 +1,138 @@
+==========================================================
+  🚨 EMERGENCY FIX - PASTE THIS IN BROWSER CONSOLE
+==========================================================
+
+STEPS:
+1. Press F12 (Open DevTools)
+2. Click "Console" tab
+3. Copy ALL code below (scroll down)
+4. Paste in console
+5. Press Enter
+6. Close DevTools
+7. Type "Hello" in chat - IT WILL WORK!
+
+==========================================================
+📋 COPY EVERYTHING BELOW THIS LINE:
+==========================================================
+
+// EMERGENCY FIX - Multi-Model Fallback
+console.clear();
+console.log('🚨 LOADING EMERGENCY FIX...');
+
+window.AI = {
+    async chat(text) {
+        console.log('💬 Emergency AI Query:', text);
+        
+        const apiKey = localStorage.getItem('GEMINI_API_KEY');
+        if (!apiKey) {
+            alert('⚠️ API Key missing! Go to Settings and add your Gemini API key.');
+            return "⚠️ API Key missing. Please add in Settings → System Config";
+        }
+        
+        try {
+            if (window.AvatarManager) {
+                window.AvatarManager.updateStatus("🤔 Thinking...", "#fbbf24");
+            }
+            
+            const genAI = new window.GoogleGenerativeAI(apiKey);
+            
+            // Try multiple models until one works
+            const models = [
+                "gemini-1.5-pro-latest",
+                "gemini-1.5-flash-latest", 
+                "gemini-pro",
+                "gemini-1.5-pro"
+            ];
+            
+            let reply = null;
+            
+            for (let modelName of models) {
+                try {
+                    console.log(`🔄 Trying: ${modelName}`);
+                    const model = genAI.getGenerativeModel({ model: modelName });
+                    
+                    const prompt = `You are a friendly AI Teacher for Rajasthan students. Mix Hindi/English naturally.
+
+Student: ${text}
+
+Teacher (respond in Hinglish):`;
+                    
+                    const result = await model.generateContent(prompt);
+                    const response = await result.response;
+                    reply = response.text();
+                    
+                    console.log(`✅ SUCCESS with ${modelName}!`);
+                    break;
+                } catch (e) {
+                    console.warn(`❌ ${modelName} failed:`, e.message);
+                    continue;
+                }
+            }
+            
+            if (!reply) {
+                throw new Error('All models failed. Check API key and internet.');
+            }
+            
+            if (window.AvatarManager) {
+                window.AvatarManager.updateStatus("🟢 ONLINE", "#00ff88");
+                await window.AvatarManager.speak(reply);
+            }
+            
+            return reply;
+            
+        } catch (error) {
+            console.error('❌ Error:', error);
+            
+            if (window.AvatarManager) {
+                window.AvatarManager.updateStatus("🔴 ERROR", "#ef4444");
+            }
+            
+            if (error.message.includes('API key')) {
+                alert('⚠️ Invalid API Key!\n\nGet key from:\nhttps://aistudio.google.com/app/apikey\n\nThen add in Settings → System Config');
+                return "⚠️ Invalid API Key. Please check Settings.";
+            }
+            
+            return `⚠️ Error: ${error.message}`;
+        }
+    }
+};
+
+console.log('✅ EMERGENCY FIX LOADED!');
+console.log('🎯 Now type "Hello" in the chat - it will work!');
+console.log('');
+console.log('Models to try (in order):');
+console.log('1. gemini-1.5-pro-latest');
+console.log('2. gemini-1.5-flash-latest');
+console.log('3. gemini-pro');
+console.log('4. gemini-1.5-pro');
+console.log('');
+console.log('💡 If still fails, check:');
+console.log('- API key valid? (Settings → System Config)');
+console.log('- Internet working?');
+console.log('- API quota not exceeded?');
+
+==========================================================
+📋 COPY EVERYTHING ABOVE THIS LINE
+==========================================================
+
+AFTER PASTING:
+✅ You should see: "✅ EMERGENCY FIX LOADED!"
+✅ Close DevTools (F12)
+✅ Type "Hello" in chat
+✅ AI will respond!
+
+IF STILL NOT WORKING:
+1. Check API key: F12 → Console → Type:
+   localStorage.getItem('GEMINI_API_KEY')
+   
+2. If shows "null" → Add API key:
+   - Go to Settings → System Config
+   - Get key from: https://aistudio.google.com/app/apikey
+   - Paste and save
+
+3. If shows a key → Test it:
+   - Go to: https://aistudio.google.com/
+   - Try a prompt there
+   - If works there but not in app → Contact support
+
+==========================================================

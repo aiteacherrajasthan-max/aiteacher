@@ -1,0 +1,22 @@
+[Unit]
+Description=AI Teacher Dashboard (HTTP on port 8000 - IP: 147.79.71.51)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/my-website
+ExecStart=/usr/bin/python3 -m http.server 8000 -b 0.0.0.0
+Restart=always
+RestartSec=3
+StartLimitInterval=0
+StartLimitBurst=0
+StandardOutput=journal
+StandardError=journal
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

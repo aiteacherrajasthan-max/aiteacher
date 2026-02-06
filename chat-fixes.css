@@ -1,0 +1,92 @@
+/* Chat layout - user messages flush right */
+#chat-messages {
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Chat Message Styles - Added to fix visibility */
+.chat-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 12px 18px;
+    border-radius: 16px;
+    max-width: 75%;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    animation: fadeUp 0.4s ease-out;
+    position: relative;
+    z-index: 20;
+    /* Ensure above background */
+}
+
+.chat-message.user {
+    background: linear-gradient(135deg, rgba(67, 97, 238, 0.25), rgba(67, 97, 238, 0.15));
+    border: 1px solid rgba(67, 97, 238, 0.4);
+    align-self: flex-end;
+    margin-left: auto;
+    margin-right: 0;
+    color: white;
+    flex-direction: row-reverse;
+    text-align: right;
+    /* Flush to right edge of container */
+    width: fit-content;
+    max-width: 75%;
+}
+
+.chat-message.ai {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    align-self: flex-start;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.chat-avatar-icon {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.chat-message.user .chat-avatar-icon {
+    background: linear-gradient(135deg, #4361ee, #7c3aed);
+}
+
+.chat-message.ai .chat-avatar-icon {
+    background: linear-gradient(135deg, #f72585, #ff8abf);
+}
+
+/* Aawaj On/Off TTS button */
+.tts-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4cc9f0;
+    background: rgba(76, 201, 240, 0.15);
+    border: 1px solid rgba(76, 201, 240, 0.4);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+}
+.tts-btn:hover {
+    background: rgba(76, 201, 240, 0.25);
+    border-color: rgba(76, 201, 240, 0.6);
+    transform: translateY(-1px);
+}
+.tts-btn.tts-playing {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+.tts-btn .tts-icon {
+    font-size: 0.9rem;
+}

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - Your Course</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat-fixes.css">
+    <link rel="stylesheet" href="overflow-fix.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="brand">AI TEACHER – RAJASTHAN</div>
+            <button id="mobile-course-btn-action" class="nav-btn mobile-course-btn active"
+                onclick="window.location.href='chat.html'">Your Course</button>
+            <button id="mobile-menu-btn" class="nav-btn">More ⬇</button>
+
+            <div id="header-actions">
+                <div class="nav-container">
+                    <a href="home.html" id="home-btn" class="nav-btn">Home Page</a>
+                    <a href="current_affairs.html" class="nav-btn">Current Affairs</a>
+                    <a href="chat.html" id="desktop-course-btn" class="nav-btn desktop-only active"
+                        style="margin-left: 10px;">Your Course</a>
+                    <a href="syllabus-lock.html" id="lock-syllabus-btn" class="nav-btn">Lock Your Syllabus</a>
+                    <a href="profile.html" class="nav-btn mobile-only">My Profile</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CHAT VIEW CONTENT -->
+    <div class="container fade-in" style="display: block;">
+
+
+        <div class="chat-container">
+
+            <!-- Dedicated Messages Container -->
+            <div id="chat-messages"
+                style="width: 100%; flex: 1; display: flex; flex-direction: column; padding-bottom: 20px;">
+            </div>
+        </div>
+
+        <style>
+            @keyframes audioWave {
+
+                0%,
+                100% {
+                    height: 10px;
+                    opacity: 0.5;
+                }
+
+                50% {
+                    height: 30px;
+                    opacity: 1;
+                }
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    opacity: 1;
+                    box-shadow: 0 0 0 0 currentColor;
+                }
+
+                50% {
+                    opacity: 0.7;
+                    box-shadow: 0 0 10px 4px currentColor;
+                }
+            }
+
+            .chat-input-area {
+                max-width: 1200px !important;
+            }
+
+            @media (max-width: 768px) {
+
+                /* Full Width Chat Fixes */
+                .container {
+                    padding: 0 !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+
+                .chat-container {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                    padding-left: 15px !important;
+                    /* Increased padding */
+                    padding-right: 15px !important;
+                    padding-top: 20px !important;
+                    padding-bottom: 120px !important;
+                }
+
+                .chat-message {
+                    max-width: 85% !important;
+                    /* Wider bubbles */
+                    border-radius: 18px !important;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+                }
+
+                .chat-input-area {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    left: 0 !important;
+                    right: 0 !important;
+                    margin: 0 !important;
+                    border-radius: 0 !important;
+                    bottom: 0 !important;
+                    background: rgba(5, 10, 20, 0.95) !important;
+                    /* Dark solid/glass bg */
+                    backdrop-filter: blur(15px) !important;
+                    padding: 15px 10px !important;
+                    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.6) !important;
+                    z-index: 10000 !important;
+                    transform: none !important;
+                    /* Fix horizontal shift */
+                }
+
+                .input-wrapper {
+                    border-radius: 25px !important;
+                    /* More modern radius */
+                    margin: 0 !important;
+                    width: 100% !important;
+                    background: rgba(255, 255, 255, 0.08) !important;
+                    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+                    padding: 8px 15px !important;
+                    /* Better internal spacing */
+                    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2) !important;
+                }
+            }
+        </style>
+
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <button class="mic-btn" id="voice-input-btn" title="Voice Input (Click and speak)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+                <input type="text" placeholder="Type ya bolo... (Hindi/English)" />
+                <button class="send-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+    <!-- Toast Container (Shared) -->
+    <div id="toast-container"
+        style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(50,50,50,0.9); color: white; padding: 12px 24px; border-radius: 50px; font-size: 0.9rem; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.5); width: max-content; max-width: 90%;">
+        Notification
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/env-loader.js?v=1.0"></script>
+    <script src="js/db.js?v=10.5"></script>
+    <script src="js/vector-db.js?v=2.1"></script>
+    <script src="js/ai.js?v=4.0"></script>
+    <script src="js/common.js?v=2.0"></script>
+
+    <!-- Gemini SDK Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+    <script type="module">
+        import { GoogleGenerativeAI } from "@google/generative-ai";
+        window.GoogleGenerativeAI = GoogleGenerativeAI; // Expose to global for ai.js
+    </script>
+
+    <!-- Chat Specific Script -->
+    <script>
+        // Check API key on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const apiKey = localStorage.getItem('GEMINI_API_KEY');
+            if (!apiKey) {
+                // Show message and redirect to setup
+                const shouldRedirect = confirm(
+                    '⚠️ API Key Missing!\n\n' +
+                    'Gemini API key not found. You need to set it up first.\n\n' +
+                    'Click OK to go to Setup page.'
+                );
+
+                if (shouldRedirect) {
+                    window.location.href = 'setup.html';
+                }
+            }
+        });
+
+        const chatInput = document.querySelector('.chat-input-area input');
+        const sendBtn = document.querySelector('.send-btn');
+        const chatContainer = document.querySelector('.chat-container');
+        const greeting = document.querySelector('.chat-greeting');
+        const suggestions = document.getElementById('chat-suggestions');
+
+        // TTS state
+        let currentTtsBtn = null;
+
+        const resetTtsBtn = (b) => {
+            if (!b) return;
+            b.classList.remove('tts-playing');
+            b.title = 'Aawaj On';
+            const lbl = b.querySelector('.tts-label');
+            if (lbl) lbl.textContent = 'Aawaj On';
+        };
+
+        const toggleTTS = (btn, text) => {
+            if (window.speechSynthesis.speaking) {
+                const wasSame = (btn === currentTtsBtn);
+                window.speechSynthesis.cancel();
+                resetTtsBtn(currentTtsBtn);
+                currentTtsBtn = null;
+                if (wasSame) return;
+            }
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'hi-IN';
+            utterance.rate = 0.95;
+            utterance.onend = () => {
+                resetTtsBtn(currentTtsBtn);
+                currentTtsBtn = null;
+            };
+            window.speechSynthesis.speak(utterance);
+            currentTtsBtn = btn;
+            btn.classList.add('tts-playing');
+            btn.title = 'Aawaj Off (rokne ke liye click karein)';
+            btn.querySelector('.tts-label').textContent = 'Aawaj Off';
+        };
+
+        // Enhanced message rendering with avatars
+        const renderMessage = (role, text) => {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message ${role}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'chat-avatar-icon';
+            avatar.innerText = role === 'user' ? "👨‍🎓" : "👨‍🏫";
+
+            const contentWrap = document.createElement('div');
+            contentWrap.style.flex = "1";
+            contentWrap.style.display = "flex";
+            contentWrap.style.flexDirection = "column";
+            contentWrap.style.gap = "8px";
+
+            if (role === 'ai') {
+                const ttsBtn = document.createElement('button');
+                ttsBtn.className = 'tts-btn';
+                ttsBtn.title = 'Aawaj On';
+                ttsBtn.innerHTML = '<span class="tts-icon">🔊</span><span class="tts-label">Aawaj On</span>';
+                ttsBtn.addEventListener('click', () => toggleTTS(ttsBtn, text));
+                contentWrap.appendChild(ttsBtn);
+            }
+
+            const textDiv = document.createElement('div');
+            textDiv.innerText = text;
+            contentWrap.appendChild(textDiv);
+
+            msgDiv.appendChild(avatar);
+            msgDiv.appendChild(contentWrap);
+
+            // Append to dedicated messages container
+            const messagesContainer = document.getElementById('chat-messages');
+            if (messagesContainer) {
+                messagesContainer.appendChild(msgDiv);
+
+                // Smooth scroll to bottom
+                setTimeout(() => {
+                    if (chatContainer) {
+                        chatContainer.scrollTo({
+                            top: chatContainer.scrollHeight,
+                            behavior: 'smooth'
+                        });
+                    }
+                    msgDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                }, 100);
+            } else {
+                console.warn("Messages container not found");
+                // Fallback
+                if (chatContainer) chatContainer.appendChild(msgDiv);
+            }
+        };
+
+        // Thinking indicator with animation
+        let thinkingDiv = null;
+        const showThinking = () => {
+            thinkingDiv = document.createElement('div');
+            thinkingDiv.className = 'thinking-indicator';
+
+            // Animated dots
+            thinkingDiv.innerHTML = `
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #4cc9f0, #4361ee); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🤔</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; margin-bottom: 2px;">AI Teacher soch raha hai</div>
+                    <div style="display: flex; gap: 4px;">
+                        <div style="width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: bounce 0.6s infinite;" class="dot1"></div>
+                        <div style="width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: bounce 0.6s infinite 0.2s;" class="dot2"></div>
+                        <div style="width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: bounce 0.6s infinite 0.4s;" class="dot3"></div>
+                    </div>
+                </div>
+            `;
+
+            const messagesContainer = document.getElementById('chat-messages');
+            if (messagesContainer) {
+                messagesContainer.appendChild(thinkingDiv);
+
+                setTimeout(() => {
+                    if (chatContainer) {
+                        chatContainer.scrollTo({
+                            top: chatContainer.scrollHeight,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 100);
+            } else {
+                if (chatContainer) chatContainer.appendChild(thinkingDiv);
+            }
+        };
+
+        const hideThinking = () => {
+            if (thinkingDiv) {
+                thinkingDiv.remove();
+                thinkingDiv = null;
+            }
+        };
+
+        // Handle chat submission
+        const handleChat = async () => {
+            if (!chatInput) return;
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            chatInput.value = '';
+            if (greeting) greeting.style.display = 'none';
+            if (suggestions) suggestions.style.display = 'none';
+
+            // Show user message
+            renderMessage('user', text);
+
+            // Show thinking indicator
+            showThinking();
+
+            try {
+                // Get AI response
+                const response = await AI.chat(text);
+
+                // Hide thinking
+                hideThinking();
+
+                // Show AI response
+                if (response) {
+                    renderMessage('ai', response);
+                }
+            } catch (error) {
+                hideThinking();
+                renderMessage('ai', 'Sorry, kuch error aa gaya. Please try again.');
+                console.error('Chat error:', error);
+            }
+        };
+
+        // Voice Input Setup
+        let recognition = null;
+        let isRecording = false;
+        const voiceBtn = document.getElementById('voice-input-btn');
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+
+            recognition.lang = 'hi-IN'; // Hindi (India)
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                if (voiceBtn) {
+                    voiceBtn.classList.add('recording');
+                    voiceBtn.title = 'Recording... (Click to stop)';
+                }
+                if (chatInput) {
+                    chatInput.placeholder = '🎤 Bol rahe hain... (Listening)';
+                }
+
+                // Show listening indicator overlay
+                const listeningIndicator = document.getElementById('listening-indicator');
+                if (listeningIndicator) {
+                    listeningIndicator.style.display = 'flex';
+                }
+
+                console.log('🎤 Voice recording started');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                console.log('🗣️ Heard:', transcript);
+
+                if (chatInput) {
+                    chatInput.value = transcript;
+                    // Auto-submit after voice input
+                    setTimeout(() => {
+                        handleChat();
+                    }, 500);
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.error('❌ Voice recognition error:', event.error);
+                if (chatInput) {
+                    chatInput.placeholder = 'Type ya bolo... (Hindi/English)';
+                }
+
+                let errorMsg = 'Voice input error';
+                if (event.error === 'no-speech') {
+                    errorMsg = 'Kuch sunai nahi diya. Please try again.';
+                } else if (event.error === 'not-allowed') {
+                    errorMsg = 'Microphone permission denied. Please enable it.';
+                }
+
+                showToast(errorMsg);
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                if (voiceBtn) {
+                    voiceBtn.classList.remove('recording');
+                    voiceBtn.title = 'Voice Input (Click and speak)';
+                }
+                if (chatInput) {
+                    chatInput.placeholder = 'Type ya bolo... (Hindi/English)';
+                }
+
+                // Hide listening indicator
+                const listeningIndicator = document.getElementById('listening-indicator');
+                if (listeningIndicator) {
+                    listeningIndicator.style.display = 'none';
+                }
+
+                console.log('✅ Voice recording ended');
+            };
+
+            // Voice button click handler (mic click = user gesture, unlocks audio)
+            if (voiceBtn) {
+                voiceBtn.addEventListener('click', () => {
+                    if (isRecording) {
+                        recognition.stop();
+                    } else {
+                        try {
+                            recognition.start();
+                        } catch (e) {
+                            console.error('Recognition start error:', e);
+                            showToast('Voice input already in progress');
+                        }
+                    }
+                });
+            }
+        } else {
+            console.warn('⚠️ Speech recognition not supported');
+            if (voiceBtn) {
+                voiceBtn.style.display = 'none';
+            }
+        }
+
+        // Toast notification helper
+        const showToast = (message) => {
+            const toast = document.getElementById('toast-container');
+            if (toast) {
+                toast.textContent = message;
+                toast.style.opacity = '1';
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                }, 3000);
+            }
+        };
+
+        // Event listeners
+        if (sendBtn) {
+            sendBtn.addEventListener('click', handleChat);
+        }
+
+        if (chatInput) {
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleChat();
+            });
+
+            // Auto-focus on input when page loads
+            setTimeout(() => {
+                if (window.AvatarManager && window.AvatarManager.isInitialized) {
+                    chatInput.focus();
+                }
+            }, 1000);
+        }
+
+        // Quick suggestion chips
+        document.querySelectorAll('.chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                if (chatInput) {
+                    chatInput.value = chip.innerText.replace(/^[^\s]+\s/, '');
+                    handleChat();
+                }
+            });
+        });
+
+        // Add bounce animation for thinking dots
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 80%, 100% { 
+                    transform: translateY(0); 
+                    opacity: 0.5;
+                }
+                40% { 
+                    transform: translateY(-8px); 
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('✅ Chat interface ready!');
+    </script>
+</body>
+
+</html>

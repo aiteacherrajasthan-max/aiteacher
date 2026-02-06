@@ -1,57 +1,86 @@
-// Dashboard JavaScript - Original Design Match
+// Dashboard JavaScript - Reference Glass Design
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('AI Teacher Dashboard Loaded');
-    
+
     // Render courses list
     renderAllowedCourses();
-    
+
     // Mobile menu toggle
     setupMobileMenu();
-    
+
     // View switching
     setupViewSwitching();
+
+    // Removed initTiltEffect as user requested standard design
 });
+
 
 // Render Allowed Courses (Simplified version matching original structure)
 function renderAllowedCourses() {
     const container = document.getElementById('dynamic-course-list');
     const loadingMsg = document.getElementById('courses-loading-msg');
-    
+
     if (!container) return;
-    
+
     // Hide loading message
     if (loadingMsg) loadingMsg.style.display = 'none';
+
+    // Use original departments from OFFICIAL_WEBSITES
+    const coursesData = [];
     
-    // Sample courses data (matching original structure)
-    const coursesData = [
-        {
-            name: "RBSE Classes 6th To 10th",
-            desc: "राजस्थान बोर्ड (All Subjects)",
-            subCourses: ["Class 6th", "Class 7th", "Class 8th", "Class 9th", "Class 10th"]
-        },
-        {
-            name: "English",
-            desc: "Complete English Course",
-            subCourses: ["Grammar", "Vocabulary", "Spoken English", "Competitive Exams"]
-        },
-        {
-            name: "Common Eligibility Test (CET)",
-            desc: "समान पात्रता परीक्षा",
-            subCourses: ["Graduate Level", "Senior Secondary (12th) Level"]
-        },
-        {
-            name: "Police Department",
-            desc: "कानून-व्यवस्था, सुरक्षा",
-            subCourses: ["Constable", "SI / ASI", "RAS (DSP)", "RAC", "Radio Operator", "Driver", "Cyber Crime", "Police Band", "Wireless", "Ministerial"]
-        },
-        {
-            name: "Education Department",
-            desc: "स्कूल शिक्षा",
-            subCourses: ["REET", "3rd Grade Teacher", "2nd Grade Teacher", "1st Grade Teacher (Lecturer)", "School Lecturer", "PTI", "Librarian", "Lab Assistant", "Sanskrit Teacher", "Education Clerk"]
-        }
-    ];
-    
+    if (typeof OFFICIAL_WEBSITES !== 'undefined') {
+        // Convert OFFICIAL_WEBSITES object to array format
+        Object.keys(OFFICIAL_WEBSITES).forEach(deptName => {
+            const dept = OFFICIAL_WEBSITES[deptName];
+            const subCourses = dept.courses ? dept.courses.map(c => c.name) : [];
+            coursesData.push({
+                name: deptName,
+                desc: dept.url || '',
+                subCourses: subCourses
+            });
+        });
+    } else {
+        // Fallback if OFFICIAL_WEBSITES is not available
+        coursesData.push(
+            {
+                name: "Agriculture Department (खेती, किसान)",
+                desc: "https://agriculture.rajasthan.gov.in",
+                subCourses: ["Agronomy (कृषि विज्ञान)", "Agriculture Chemistry (कृषि रसायन)", "Entomology (कीट विज्ञान)", "Plant Pathology (पादप रोग विज्ञान)", "Horticulture (उद्यान विज्ञान)", "Botany / Agri. Botany (वनस्पति विज्ञान)", "Animal Husbandry (पशुपालन)", "Agriculture Officer (कृषि अधिकारी)", "Asst. Agriculture Officer (सहायक कृषि अधिकारी)", "Statistical Officer (Agri. Dept.) (सांख्यिकी)", "Assistant Agriculture Engineer (सहायक कृषि अभियंता)", "Krishi Paryavekshak / Agri. Supervisor (कृषि पर्यवेक्षक)"]
+            },
+            {
+                name: "Animal Husbandry (पशुपालन, डेयरी)",
+                desc: "https://animalhusbandry.rajasthan.gov.in",
+                subCourses: ["Veterinary Officer (वैटनरी अधिकारी)", "Pashudhan Sahayak / Livestock Assistant (पशुधन सहायक)", "Pashu Parichar / Animal Attendant (पशु परिचर)"]
+            },
+            {
+                name: "Archaeology & Museums (पुरातत्व, संग्रहालय)",
+                desc: "https://museumsrajasthan.gov.in",
+                subCourses: ["Exploration and Excavation Officer (अन्वेषण एवं उत्खनन अधिकारी)", "Curator (क्यूरेटर / संग्रहालय अध्यक्ष)"]
+            },
+            {
+                name: "Ayurveda Department (आयुष सेवाएँ)",
+                desc: "https://ayurved.rajasthan.gov.in",
+                subCourses: ["Lecturer (Ayurved Dept.) (आयुर्वेद लेक्चरर)", "Ayush Officer (आयुष अधिकारी)", "Yoga & Prakritik Chikitsa Adhikari (योग एवं प्राकृतिक चिकित्सा अधिकारी)", "Compounder / Nurse Jr. Grade (कम्पाउंडर / नर्स जूनियर)"]
+            },
+            {
+                name: "School Education (स्कूली शिक्षा)",
+                desc: "https://education.rajasthan.gov.in",
+                subCourses: ["REET (राजस्थान शिक्षक पात्रता परीक्षा)", "3rd Grade Teacher (तृतीय श्रेणी शिक्षक)", "Senior Teacher Grade II / 2nd Grade (वरिष्ठ शिक्षक ग्रेड II)", "School Lecturer (स्कूल लेक्चरर)", "Librarian Grade II (School Edu.) (पुस्तकालय अध्यक्ष)"]
+            },
+            {
+                name: "Higher Education (उच्च शिक्षा)",
+                desc: "https://hte.rajasthan.gov.in",
+                subCourses: ["Assistant Professor (College Education) (सहायक प्रोफेसर)", "Librarian (College Education) (पुस्तकालय अध्यक्ष)", "PTI / Physical Training Instructor (College Edu.) (शारीरिक शिक्षा प्रशिक्षक)"]
+            },
+            {
+                name: "Home Department (गृह विभाग पुलिस)",
+                desc: "https://home.rajasthan.gov.in",
+                subCourses: ["Police Constable (पुलिस कांस्टेबल)", "Sub Inspector (SI) / Platoon Commander (उप निरीक्षक)", "Deputy Jailor (उप जेलर)", "Assistant Jailor (सहायक जेलर)", "Jail Prahari / Jail Warder (जेल प्रहरी)"]
+            }
+        );
+    }
+
     let html = '';
     coursesData.forEach((dept, idx) => {
         const listId = `list-dept-${idx}`;
@@ -83,7 +112,7 @@ function renderAllowedCourses() {
             </li>
         `;
     });
-    
+
     container.innerHTML = html;
 }
 
@@ -91,9 +120,9 @@ function renderAllowedCourses() {
 function toggleDept(listId, element) {
     const list = document.getElementById(listId);
     const icon = element.querySelector('.chevron-icon');
-    
+
     if (!list) return;
-    
+
     // Close others
     document.querySelectorAll('.sub-course-list').forEach(el => {
         if (el.id !== listId) el.style.display = 'none';
@@ -101,10 +130,10 @@ function toggleDept(listId, element) {
     document.querySelectorAll('.chevron-icon').forEach(el => {
         if (el !== icon) el.style.transform = 'rotate(0deg)';
     });
-    
+
     // Toggle current
     const isHidden = list.style.display === 'none' || list.style.display === '';
-    
+
     if (isHidden) {
         list.style.display = 'block';
         if (icon) icon.style.transform = 'rotate(180deg)';
@@ -117,13 +146,39 @@ function toggleDept(listId, element) {
 // Handle Course Selection
 function handleCourseSelection(deptName, courseName) {
     console.log('Course Selected:', deptName, '-', courseName);
-    
+
     // Remove selected from all
     document.querySelectorAll('.sub-course-item').forEach(el => el.classList.remove('selected'));
-    
+
     // Add selected to clicked item
-    event.target.closest('.sub-course-item')?.classList.add('selected');
-    
+    if (event && event.target) {
+        event.target.closest('.sub-course-item')?.classList.add('selected');
+    }
+
+    // Map course names to course IDs for dashboard update
+    const courseIdMap = {
+        'Class 10th': 'rbse-10th-science',
+        'REET': 'reet-l1-psychology',
+        'History': 'rbse-12th-history'
+    };
+
+    // Try to find matching course ID
+    let courseId = null;
+    if (courseIdMap[courseName]) {
+        courseId = courseIdMap[courseName];
+    } else if (courseName.includes('10th') || courseName.includes('Science')) {
+        courseId = 'rbse-10th-science';
+    } else if (courseName.includes('12th') || courseName.includes('History')) {
+        courseId = 'rbse-12th-history';
+    } else if (courseName.includes('REET') || courseName.includes('Psychology')) {
+        courseId = 'reet-l1-psychology';
+    }
+
+    // Update dashboard and syllabus track if course ID found
+    if (courseId && typeof updateCourseContent === 'function') {
+        updateCourseContent(courseId);
+    }
+
     // Show toast if available
     if (window.showToast) {
         window.showToast(`Course Selected: ${courseName}`);
@@ -134,7 +189,7 @@ function handleCourseSelection(deptName, courseName) {
 function setupMobileMenu() {
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const headerActions = document.getElementById('header-actions');
-    
+
     if (mobileBtn && headerActions) {
         mobileBtn.addEventListener('click', () => {
             headerActions.classList.toggle('show');
@@ -162,34 +217,34 @@ function setupViewSwitching() {
 function switchView(viewId) {
     const views = ['home-view', 'chat-view', 'syllabus-lock-view'];
     const slider = document.querySelector('.notification-slider');
-    
+
     // Hide all views
     views.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
     });
-    
+
     // Show target view
     const target = document.getElementById(viewId);
     if (target) {
         target.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    
+
     // Update slider visibility
     if (slider) {
         slider.style.display = (viewId === 'home-view') ? 'block' : 'none';
     }
-    
+
     // Update nav state
     const homeBtn = document.getElementById('home-btn');
     const lockBtn = document.getElementById('lock-syllabus-btn');
     const courseBtn = document.getElementById('desktop-course-btn');
-    
+
     [homeBtn, lockBtn, courseBtn].forEach(btn => {
         if (btn) btn.classList.remove('active');
     });
-    
+
     if (viewId === 'home-view' && homeBtn) homeBtn.classList.add('active');
     if (viewId === 'chat-view' && courseBtn) courseBtn.classList.add('active');
     if (viewId === 'syllabus-lock-view' && lockBtn) lockBtn.classList.add('active');
@@ -201,7 +256,7 @@ function handleFullTest() {
 }
 
 // Toast Notification
-window.showToast = function(message) {
+window.showToast = function (message) {
     const toast = document.getElementById('toast-container');
     if (toast) {
         toast.textContent = message;

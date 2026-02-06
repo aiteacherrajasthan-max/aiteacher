@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - Current Affairs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="brand">AI TEACHER – RAJASTHAN</div>
+            <div id="header-actions">
+                <div class="nav-container">
+                    <a href="home.html" class="nav-btn">Home Page</a>
+                    <a href="current_affairs.html" class="nav-btn active">Current Affairs</a>
+                    <a href="chat.html" class="nav-btn">Your Course</a>
+                    <a href="syllabus-lock.html" class="nav-btn">Lock Your Syllabus</a>
+                    <a href="profile.html" class="nav-btn">My Profile</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container fade-in">
+        <div class="current-affairs-header">
+            <h1>Daily Current Affairs</h1>
+        </div>
+
+        <!-- Mode tabs -->
+        <div class="ca-modes">
+            <button type="button" class="ca-mode-btn active" data-mode="daily">Daily</button>
+            <button type="button" class="ca-mode-btn" data-mode="scheme">Scheme-based</button>
+            <button type="button" class="ca-mode-btn" data-mode="monthly">Monthly</button>
+            <button type="button" class="ca-mode-btn" data-mode="revision">Revision / Practice</button>
+        </div>
+
+        <!-- Filters (Daily / Monthly) -->
+        <div id="ca-filters" class="ca-filters">
+            <label for="ca-date">Date</label>
+            <select id="ca-date">
+                <option value="">Select date</option>
+            </select>
+            <label for="ca-tag">Tag</label>
+            <select id="ca-tag">
+                <option value="">All Tags</option>
+                <option value="SCHEMES">SCHEMES</option>
+                <option value="RPSC EXAMS">RPSC EXAMS</option>
+                <option value="ECONOMY">ECONOMY</option>
+                <option value="SPORTS">SPORTS</option>
+                <option value="AWARDS">AWARDS</option>
+                <option value="SCIENCE">SCIENCE</option>
+            </select>
+        </div>
+
+        <!-- Content: Daily / Monthly / Scheme (Q&A only) -->
+        <div id="ca-content" class="ca-content">
+            <div id="current-affairs-list" class="affairs-list"></div>
+            <div id="current-affairs-empty" class="empty-state hidden">
+                Is filter ke liye koi Q&A available nahi hai.
+            </div>
+        </div>
+
+        <!-- Revision / Practice mode (one Q at a time) -->
+        <div id="ca-practice" class="ca-practice hidden">
+            <div class="glass-card ca-practice-card">
+                <div id="practice-question" class="ca-practice-question"></div>
+                <div class="ca-practice-actions">
+                    <input type="text" id="practice-answer" placeholder="Apna answer likhein (optional)..." />
+                    <button type="button" class="ca-btn-show" id="btn-show-answer">Show Answer</button>
+                    <button type="button" class="ca-btn-next hidden" id="btn-next">Next</button>
+                </div>
+                <div id="practice-correct" class="ca-practice-answer"></div>
+                <div id="practice-score" class="ca-practice-score"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/current_affairs_data.js"></script>
+    <script src="current_affairs.js"></script>
+</body>
+</html>
