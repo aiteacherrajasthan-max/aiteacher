@@ -1,0 +1,42 @@
+JIO SE WEBSITE CHAL RAHI HAI, AIRTEL SE NAHI – KYA KAREIN
+========================================================
+
+Server theek hai (Jio se chal raha hai). Problem Airtel network / ISP side ho sakti hai.
+
+AIRTEL PE YE STEPS TRY KAREIN (phone ya PC, Airtel data/broadband):
+-------------------------------------------------------------------
+
+1. PORT 80 USE KARO (sirf IP, bina :8000)
+   - Browser me likho:  http://147.79.71.51
+   - Airtel kabhi kabhi non-standard ports (jaise 8000) block karta hai.
+   - Port 80 standard hai, isliye pehle ye try karo.
+
+2. DNS CHANGE KARO (Airtel DNS kabhi slow/block karta hai)
+   - Phone: WiFi/Data settings → Private DNS ya DNS → 8.8.8.8 (Google) set karo.
+   - PC: Network settings me DNS 8.8.8.8 aur 8.8.4.4 set karo.
+   - Phir browser me dubara: http://147.79.71.51
+
+3. PING / CURL SE CHECK (PC par Airtel connection pe)
+   - ping 147.79.71.51
+     Agar "Request timed out" = Airtel is IP tak packets nahi bhej raha (block ya routing).
+   - curl -I http://147.79.71.51
+     Agar "Connection timed out" = port 80 block ya route nahi ho raha.
+
+4. MOBILE DATA SE TRY
+   - Airtel mobile data pe same URL kholo.
+   - Agar mobile pe chal jaye, broadband/ WiFi pe block ho sakta hai.
+
+5. VPN (TEMPORARY WORKAROUND)
+   - Airtel pe koi free/paid VPN on karo, phir http://147.79.71.51 open karo.
+   - Agar VPN se chal jaye, confirm ho jata hai ki Airtel direct route/block kar raha hai.
+
+SERVER SIDE (aap already kar chuke ho):
+--------------------------------------
+- Nginx port 80 pe chal raha ho.
+- Firewall me port 80 open ho (Hostinger panel me bhi check karo).
+- URL: http://147.79.71.51 (port 8000 ki zaroorat nahi agar Nginx 80 pe hai).
+
+SUMMARY:
+- Jio se chal raha hai = server OK.
+- Airtel se nahi = Airtel side: port block, DNS, ya routing.
+- Pehle http://147.79.71.51 (port 80) try karo, phir DNS change, phir VPN se verify karo.

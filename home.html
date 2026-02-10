@@ -13,23 +13,25 @@
         .notification-section {
             width: 100%;
             max-width: 1200px;
-            margin: 10px auto 30px;
-            /* Drastically reduced - body padding handles header offset */
+            margin: 0 auto 30px;
+            /* Removed top margin to eliminate gap between header and slider */
             padding: 0 20px;
             box-sizing: border-box;
             position: relative;
             z-index: 500;
+            overflow: hidden;
         }
 
         .notification-slider {
             display: flex;
             gap: 20px;
-            padding: 10px 0;
-            /* Remove horizontal padding to fix gap */
+            padding: 0;
+            /* Removed vertical padding to eliminate gap */
             overflow: hidden;
             /* Hide scrollbars for marquee */
-            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+            width: 100%;
         }
 
         .slider-track {
@@ -37,6 +39,12 @@
             gap: 20px;
             animation: marquee 25s linear infinite;
             width: max-content;
+            will-change: transform;
+            flex-shrink: 0;
+        }
+        
+        .slider-track .notif-card {
+            flex-shrink: 0;
         }
 
         .slider-track:hover {
@@ -71,14 +79,17 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 12px;
             /* Slightly smaller radius */
-            padding: 15px;
-            /* Reduced padding */
+            padding: 10px;
+            /* Further reduced padding for compact height */
             color: white;
             text-align: left;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
             position: relative;
             overflow: hidden;
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
         }
 
         /* ... existing card styles ... */
@@ -232,8 +243,8 @@
         /* Mobile Adjustments override */
         @media (max-width: 600px) {
             .notification-section {
-                margin-top: 5px !important;
-                /* Minimal spacing */
+                margin-top: 0 !important;
+                /* No spacing between header and slider */
                 padding: 0 10px;
             }
 
@@ -279,6 +290,9 @@
         <div class="notification-slider">
             <div class="slider-track" id="slider-track-dynamic">
                 <!-- Dynamic Content Will Be Loaded Here -->
+                <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+                    Loading notifications...
+                </div>
             </div>
         </div>
     </div>
@@ -484,16 +498,61 @@
 
     <!-- Core Scripts -->
     <script src="js/server_data.js"></script>
+    <script>
+        // Ensure SERVER_DATA is loaded before proceeding
+        console.log('[INIT] SERVER_DATA loaded:', typeof window.SERVER_DATA !== 'undefined');
+        if (typeof window.SERVER_DATA !== 'undefined') {
+            console.log('[INIT] SERVER_DATA items:', window.SERVER_DATA.length);
+        } else {
+            console.warn('[INIT] SERVER_DATA not found, will retry...');
+        }
+    </script>
     <script src="js/db.js?v=10.5"></script>
     <script src="js/ai.js"></script>
     <script src="js/common.js"></script>
     <script src="dashboard.js"></script>
 
     <script>
-        // Dynamic Notification Loader
-        document.addEventListener('DOMContentLoaded', () => {
+        // Auto-refresh data every 30 minutes
+        let dataRefreshInterval = null;
+        
+        // Function to reload slider data
+        function reloadSliderData() {
+            // Remove old script if exists
+            const oldScript = document.querySelector('script[src*="server_data.js"]');
+            if (oldScript) {
+                oldScript.remove();
+            }
+            
+            // Reload the server_data.js script with cache busting
+            const script = document.createElement('script');
+            script.src = `js/server_data.js?v=${Date.now()}`;
+            script.onload = () => {
+                console.log('[RELOAD] Server data reloaded, reinitializing slider...');
+                // Wait a bit for window.SERVER_DATA to be set
+                setTimeout(() => {
+                    if (typeof window.SERVER_DATA !== 'undefined') {
+                        initializeSlider();
+                    }
+                }, 100);
+            };
+            script.onerror = () => {
+                console.warn('[RELOAD] Failed to reload server data');
+            };
+            document.head.appendChild(script);
+        }
+        
+        // Function to initialize slider
+        function initializeSlider() {
             const track = document.getElementById('slider-track-dynamic');
+            if (!track) {
+                console.error('[SLIDER] Track element not found!');
+                return;
+            }
 
+            console.log('[SLIDER] Initializing slider...');
+            console.log('[SLIDER] SERVER_DATA available:', typeof window.SERVER_DATA !== 'undefined');
+            console.log('[SLIDER] SERVER_DATA length:', window.SERVER_DATA ? window.SERVER_DATA.length : 0);
 
             // Priority: Use Server Data if available (Auto Update), else fallback
             const data = (window.SERVER_DATA && window.SERVER_DATA.length > 0)
@@ -503,17 +562,23 @@
                         dept: "SYSTEM",
                         tag1: "SYSTEM", tag2: "OFFLINE", tagColor: "pink",
                         title: "Connecting to Server...", desc: "Please check internet connection",
-                        date: "---", borderColor: "pink", footerType: "priority", link: "#"
+                        date: "---", borderColor: "pink", footerType: "priority", link: "#",
+                        posts: "Check Notice",
+                        examDate: "Notified Soon",
+                        formDate: "See Details",
+                        admitStatus: "Pending"
                     }
                 ];
+            
+            console.log('[SLIDER] Using data with', data.length, 'items');
 
             let content = "";
             // Duplicate data to create infinite scroll effect
             const MIN_ITEMS = 12;
-            const repeats = Math.ceil(MIN_ITEMS / data.length);
+            const repeats = Math.max(2, Math.ceil(MIN_ITEMS / data.length)); // At least 2 repeats for smooth infinite scroll
 
             for (let i = 0; i < repeats; i++) {
-                data.forEach(note => {
+                data.forEach((note, index) => {
                     // Safe defaults
                     const n = {
                         dept: note.dept || "INFO",
@@ -523,17 +588,17 @@
                         title: note.title || "Untitled Update",
 
                         // New Detailed Fields with Fallbacks - CRITICAL FIX
-                        posts: note.posts || "Check Notice",
-                        examDate: note.examDate || "Notified Soon",
-                        formDate: note.formDate || "See Details",
-                        admitStatus: note.admitStatus || "Pending",
+                        posts: note.posts || note.totalPost || "Check Notice",
+                        examDate: note.examDate || note.exam_date || "Notified Soon",
+                        formDate: note.formDate || note.form_date || "See Details",
+                        admitStatus: note.admitStatus || note.admit_status || note.admitCard || "Pending",
 
                         desc: note.desc || "Check official website for details.",
-                        date: note.date || "Today",
-                        borderColor: note.borderColor || "blue",
-                        footerType: note.footerType || "link",
-                        link: note.link || "#",
-                        statusColor: note.statusColor || "#4cc9f0"
+                        date: note.date || note.updated_date || "Today",
+                        borderColor: note.borderColor || note.border_color || "blue",
+                        footerType: note.footerType || note.footer_type || "link",
+                        link: note.link || note.url || "#",
+                        statusColor: note.statusColor || note.status_color || "#4cc9f0"
                     };
 
                     // Dynamic Border Color
@@ -553,13 +618,13 @@
                     let footerRight = '';
                     if (n.footerType === 'link') {
                         footerRight = `
-                            <span style="color: #4ef; font-size: 0.75rem; font-weight: 600;">Link Active</span>
-                            <a href="${n.link}" target="_blank" style="text-decoration: none; color: #f72585; font-size: 0.75rem; font-weight: 600; margin-left: 8px; border: 1px solid rgba(247,37,133,0.3); padding: 2px 6px; border-radius: 4px;">Official Website ↗</a>
+                            <span style="color: #4ef; font-size: 0.65rem; font-weight: 600;">Link Active</span>
+                            <a href="${n.link}" target="_blank" style="text-decoration: none; color: #f72585; font-size: 0.65rem; font-weight: 600; margin-left: 6px; border: 1px solid rgba(247,37,133,0.3); padding: 2px 5px; border-radius: 3px;">Official Website ↗</a>
                         `;
                     } else {
                         footerRight = `
-                            <span style="color: #f72585; font-size: 0.75rem; font-weight: 600;">Priority</span>
-                            <a href="${n.link}" target="_blank" style="text-decoration: none; color: #f72585; font-size: 0.75rem; font-weight: 600; margin-left: 8px; border: 1px solid rgba(247,37,133,0.3); padding: 2px 6px; border-radius: 4px;">Official Website ↗</a>
+                            <span style="color: #f72585; font-size: 0.65rem; font-weight: 600;">Priority</span>
+                            <a href="${n.link}" target="_blank" style="text-decoration: none; color: #f72585; font-size: 0.65rem; font-weight: 600; margin-left: 6px; border: 1px solid rgba(247,37,133,0.3); padding: 2px 5px; border-radius: 3px;">Official Website ↗</a>
                         `;
                     }
 
@@ -572,38 +637,38 @@
 
                     // Card HTML with Detail Grid & Verified Source
                     content += `
-                        <div class="notif-card" onclick="window.open('${n.link}', '_blank')" style="cursor: pointer; border: 1px solid ${infoBorder}; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="notif-card" onclick="window.open('${n.link}', '_blank')" style="cursor: pointer; border: 1px solid ${infoBorder}; min-height: 115px; display: flex; flex-direction: column; justify-content: space-between;">
                             
                             <!-- Header -->
-                            <div class="card-top" style="display: flex; gap: 8px; margin-bottom: 8px;">
-                                <span style="background: ${tagBg}; color: ${tagText}; padding: 3px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 700; border: 1px solid ${tagBg.replace('0.15', '0.3')}">${n.tag1}</span>
-                                <span style="background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); padding: 3px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase;">${n.tag2}</span>
+                            <div class="card-top" style="display: flex; gap: 4px; margin-bottom: 4px;">
+                                <span style="background: ${tagBg}; color: ${tagText}; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem; font-weight: 700; border: 1px solid ${tagBg.replace('0.15', '0.3')}">${n.tag1}</span>
+                                <span style="background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 3px; font-size: 0.6rem; font-weight: 600; text-transform: uppercase;">${n.tag2}</span>
                             </div>
                             
                             <!-- Title -->
                             <div class="card-content">
-                                <h3 style="font-size: 1rem; font-weight: 700; color: white; margin-bottom: 12px; line-height: 1.3; min-height: 2.6em;">${n.title}</h3>
+                                <h3 style="font-size: 0.85rem; font-weight: 700; color: white; margin-bottom: 5px; line-height: 1.2; min-height: 1.8em;">${n.title}</h3>
                                 
                                 <!-- Info Grid -->
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px;">
-                                    <div style="font-size: 0.75rem;"><span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.65rem;">Total Post</span><strong style="color: #fff;">${n.posts}</strong></div>
-                                    <div style="font-size: 0.75rem;">
-                                        <span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.65rem;">Admit Card</span>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; background: rgba(0,0,0,0.2); padding: 4px; border-radius: 6px;">
+                                    <div style="font-size: 0.65rem;"><span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.55rem; margin-bottom: 2px;">Total Post</span><strong style="color: #fff;">${n.posts}</strong></div>
+                                    <div style="font-size: 0.65rem;">
+                                        <span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.55rem; margin-bottom: 2px;">Admit Card</span>
                                         <strong style="color: ${(n.admitStatus && n.admitStatus.includes('Released')) ? '#4ef' : '#fff'};">${n.admitStatus}</strong>
                                     </div>
-                                    <div style="font-size: 0.75rem;"><span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.65rem;">Exam Date</span><strong style="color: #fff;">${n.examDate}</strong></div>
-                                    <div style="font-size: 0.75rem;"><span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.65rem;">Form Date</span><strong style="color: #fff;">${n.formDate}</strong></div>
+                                    <div style="font-size: 0.65rem;"><span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.55rem; margin-bottom: 2px;">Exam Date</span><strong style="color: #fff;">${n.examDate}</strong></div>
+                                    <div style="font-size: 0.65rem;"><span style="color: rgba(255,255,255,0.5); display: block; font-size: 0.55rem; margin-bottom: 2px;">Form Date</span><strong style="color: #fff;">${n.formDate}</strong></div>
                                 </div>
                             </div>
 
                             <!-- Footer with Verified Source -->
-                            <div class="card-footer" style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                            <div class="card-footer" style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 5px;">
                                 <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                                    <span style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">Updated: ${n.date}</span>
+                                    <span style="color: rgba(255,255,255,0.4); font-size: 0.65rem;">Updated: ${n.date}</span>
                                     ${footerRight}
                                 </div>
                                 <!-- Trust Indicator -->
-                                <div style="display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: #4ef; background: rgba(76, 201, 240, 0.1); padding: 4px 8px; border-radius: 4px; align-self: flex-start;">
+                                <div style="display: flex; align-items: center; gap: 3px; font-size: 0.6rem; color: #4ef; background: rgba(76, 201, 240, 0.1); padding: 2px 5px; border-radius: 3px; align-self: flex-start;">
                                     <span>🔒 Source Verified:</span>
                                     <span style="font-weight: 600; text-decoration: underline;">${domain}</span>
                                 </div>
@@ -616,15 +681,87 @@
             if (track) {
                 // Restore innerHTML assignment
                 track.innerHTML = content;
+                console.log('[SLIDER] Content generated, length:', content.length);
 
+                // Ensure track is properly positioned
+                track.style.transform = 'translateX(0)';
+                
                 // Adjust animation speed based on content width
-                const totalWidth = repeats * data.length * 400; // Updated approx card width (360 + 40 gap/margin)
+                // Card width: 360px + gap: 20px = 380px per card
+                const cardWidth = 380;
+                const totalWidth = repeats * data.length * cardWidth;
                 const duration = Math.max(30, totalWidth / 100); // 100px per second
                 track.style.animationDuration = `${duration}s`;
+                
+                // Force reflow to ensure proper rendering
+                track.offsetHeight;
+                
+                console.log('[SLIDER] Slider initialized successfully with', repeats * data.length, 'cards');
             } else {
-                console.error("Slider track element not found!");
+                console.error("[SLIDER] Track element not found after content generation!");
             }
+        }
+        
+        // Function to wait for SERVER_DATA and initialize
+        let initAttempts = 0;
+        const MAX_INIT_ATTEMPTS = 50; // 5 seconds max wait
+        
+        function waitForDataAndInit() {
+            initAttempts++;
+            const track = document.getElementById('slider-track-dynamic');
+            
+            if (!track) {
+                if (initAttempts < MAX_INIT_ATTEMPTS) {
+                    setTimeout(waitForDataAndInit, 100);
+                } else {
+                    console.error('[SLIDER] Track element not found after', initAttempts, 'attempts');
+                }
+                return;
+            }
+            
+            if (typeof window.SERVER_DATA !== 'undefined' && window.SERVER_DATA.length > 0) {
+                console.log('[SLIDER] Data loaded, initializing slider...', window.SERVER_DATA.length, 'items');
+                initializeSlider();
+            } else if (initAttempts < MAX_INIT_ATTEMPTS) {
+                console.log('[SLIDER] Waiting for SERVER_DATA... (attempt', initAttempts, ')');
+                setTimeout(waitForDataAndInit, 100);
+            } else {
+                console.warn('[SLIDER] SERVER_DATA not found after', initAttempts, 'attempts, using fallback');
+                initializeSlider(); // Initialize with fallback data
+            }
+        }
+        
+        // Dynamic Notification Loader
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('[SLIDER] DOM loaded, checking for SERVER_DATA...');
+            console.log('[SLIDER] SERVER_DATA immediately available:', typeof window.SERVER_DATA !== 'undefined');
+            
+            // Wait for server_data.js to load
+            waitForDataAndInit();
+            
+            // Set up auto-refresh every 30 minutes
+            dataRefreshInterval = setInterval(() => {
+                console.log('[AUTO-UPDATE] Refreshing notification data...');
+                reloadSliderData();
+            }, 30 * 60 * 1000); // 30 minutes
+            
+            // Also refresh when page becomes visible (user returns to tab)
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    console.log('[AUTO-UPDATE] Page visible, refreshing data...');
+                    reloadSliderData();
+                }
+            });
         });
+        
+        // Also try to initialize if SERVER_DATA loads after DOMContentLoaded
+        if (document.readyState === 'loading') {
+            // DOM is still loading, wait for DOMContentLoaded
+        } else {
+            // DOM is already loaded
+            console.log('[SLIDER] DOM already loaded, starting initialization...');
+            waitForDataAndInit();
+        }
 
 
 

@@ -5,7 +5,7 @@
 
 PORT=${PORT:-8000}
 BIND_ADDRESS=${BIND_ADDRESS:-0.0.0.0}
-DIRECTORY="/root/.cursor/worktrees/my-website__SSH__ai-teacher_/ovi"
+DIRECTORY="/root/my-website"
 
 echo "🚀 Starting AI Teacher Website Server..."
 echo "📍 Directory: $DIRECTORY"

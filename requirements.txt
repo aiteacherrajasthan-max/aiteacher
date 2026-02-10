@@ -1,0 +1,4 @@
+# Python dependencies for this project
+# Example:
+# requests==2.32.3
+

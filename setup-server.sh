@@ -5,7 +5,7 @@
 
 set -e
 
-DIRECTORY="/root/.cursor/worktrees/my-website__SSH__ai-teacher_/ovi"
+DIRECTORY="/root/my-website"
 NGINX_CONFIG="/etc/nginx/sites-available/aiteacher"
 NGINX_ENABLED="/etc/nginx/sites-enabled/aiteacher"
 
